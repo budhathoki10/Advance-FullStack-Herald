@@ -3,12 +3,23 @@
 namespace Tests\Feature;
 
 use App\Models\Course;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class CourseCrudTest extends TestCase
 {
     use RefreshDatabase;
+
+    private User $user;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->user = User::factory()->create();
+        $this->actingAs($this->user);
+    }
 
     private function validData(array $overrides = []): array
     {
@@ -49,6 +60,7 @@ class CourseCrudTest extends TestCase
 
         $course = Course::first();
         $this->assertSame('Laravel Fundamentals', $course->name);
+        $this->assertSame($this->user->id, $course->user_id);
         $this->assertSame(8, $course->duration);
         $this->assertSame('15000.50', $course->fee);
         $this->assertTrue($course->is_active);
@@ -78,7 +90,7 @@ class CourseCrudTest extends TestCase
 
     public function test_course_detail_and_edit_pages_render(): void
     {
-        $course = Course::create($this->validData());
+        $course = $this->user->courses()->create($this->validData());
 
         $this->get("/courses/{$course->id}")
             ->assertOk()
@@ -96,7 +108,7 @@ class CourseCrudTest extends TestCase
 
     public function test_course_can_be_updated(): void
     {
-        $course = Course::create($this->validData());
+        $course = $this->user->courses()->create($this->validData());
 
         $this->put("/courses/{$course->id}", $this->validData([
             'difficulty' => 'hard',
@@ -112,7 +124,7 @@ class CourseCrudTest extends TestCase
 
     public function test_course_can_be_deleted(): void
     {
-        $course = Course::create($this->validData());
+        $course = $this->user->courses()->create($this->validData());
 
         $this->delete("/courses/{$course->id}")
             ->assertRedirect('/courses')
