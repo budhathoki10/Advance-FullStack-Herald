@@ -12,8 +12,8 @@ class CourseController extends Controller
     public function index(Request $request)
     {
         $courses = $request->user()->role === 'admin'
-            ? Course::latest()->get()
-            : $request->user()->courses()->latest()->get();
+            ? Course::with('user')->latest()->get()
+            : $request->user()->courses()->with('user')->latest()->get();
 
         return view('course.list', ['courses' => $courses]);
     }
