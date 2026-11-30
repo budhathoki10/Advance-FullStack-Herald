@@ -28,8 +28,8 @@ class CourseControllerOwnershipTest extends TestCase
     public function test_admin_sees_courses_from_every_user(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
-        $firstUser = User::factory()->create();
-        $secondUser = User::factory()->create();
+        $firstUser = User::factory()->create(['name' => 'Course Owner One']);
+        $secondUser = User::factory()->create(['name' => 'Course Owner Two']);
 
         $firstUser->courses()->create($this->courseData('First User Course'));
         $secondUser->courses()->create($this->courseData('Second User Course'));
@@ -37,8 +37,11 @@ class CourseControllerOwnershipTest extends TestCase
         $this->actingAs($admin)
             ->get('/courses')
             ->assertOk()
+            ->assertSee('Created By')
             ->assertSee('First User Course')
-            ->assertSee('Second User Course');
+            ->assertSee('Second User Course')
+            ->assertSee('Course Owner One')
+            ->assertSee('Course Owner Two');
     }
 
     public function test_course_owner_comes_from_session_not_submitted_user_id(): void
