@@ -19,6 +19,13 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+    // Must be registered before the courses resource route, otherwise
+    // /courses/search would match /courses/{course}.
+    Route::get('/courses/search', [CourseController::class, 'search'])->name('courses.search');
+
+    // Same rule: /students/data must come before /students/{student}.
+    Route::get('/students/data', [StudentController::class, 'data'])->name('students.data');
+
     Route::resource('students', StudentController::class);
     // here route:: resource is used to create all the CRUD routes for the StudentController, which includes index, create, store, show, edit, update, and destroy methods.
     Route::resource('courses', CourseController::class);

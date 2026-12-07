@@ -8,10 +8,42 @@ use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
+    private const PER_PAGE = 10;
+
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
+        // Only the page shell is returned; students are loaded via Fetch (see data()).
+        return view('student.list');
+    }
+
+    public function data(Request $request)
+    {
+        $search = trim((string) $request->query('search', ''));
+        $page = max(1, (int) $request->query('page', 1));
+
+        $query = Student::query()
+            ->when($search !== '', function ($q) use ($search) {
+                $term = "%{$search}%";
+                $q->where(fn ($w) => $w
+                    ->where('name', 'like', $term)
+                    ->orWhere('email', 'like', $term)
+                    ->orWhere('phone', 'like', $term));
+            });
+
+        $total = (clone $query)->count();
+        $lastPage = max(1, (int) ceil($total / self::PER_PAGE));
+
+        $students = $query
+            ->orderBy('id')
+            ->skip(($page - 1) * self::PER_PAGE)
+            ->take(self::PER_PAGE)
+            ->get(['id', 'name', 'email', 'phone']);
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+            'total' => $total,
         ]);
     }
 
