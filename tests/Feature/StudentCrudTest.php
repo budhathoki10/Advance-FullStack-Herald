@@ -31,9 +31,9 @@ class StudentCrudTest extends TestCase
 
     public function test_list_page_shows_empty_state(): void
     {
-        $this->get('/students')
+        $this->get('/students/data')
             ->assertOk()
-            ->assertSee('No students found');
+            ->assertExactJson(['students' => [], 'current_page' => 1, 'last_page' => 1, 'total' => 0]);
     }
 
     public function test_create_form_renders(): void
@@ -56,7 +56,7 @@ class StudentCrudTest extends TestCase
 
         $this->assertDatabaseHas('students', ['email' => 'asha@example.com']);
 
-        $this->get('/students')->assertSee('Asha Gurung');
+        $this->get('/students/data')->assertJsonPath('students.0.name', 'Asha Gurung');
     }
 
     public function test_create_validates_input(): void

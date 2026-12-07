@@ -43,3 +43,11 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
 .form-group.checkbox label { display: inline; }
 .error { color: #c5221f; font-size: 14px; margin: 4px 0 0; }
 .inline-form { display: inline; }
+
+.search-group { margin-top: 16px; margin-bottom: 0; }
+.search-group input[type="search"] { width: 100%; max-width: 400px; padding: 6px; }
+.search-status { min-height: 1.2em; margin: 4px 0 0; font-size: 14px; color: #555555; }
+td.error { color: #c5221f; }
+.btn:focus-visible, input:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+.pagination { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+.btn:disabled { background: #9ca3af; cursor: not-allowed; }
