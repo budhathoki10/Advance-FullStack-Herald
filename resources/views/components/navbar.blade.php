@@ -1,31 +1,31 @@
-<nav class="navbar">
-    <a href="{{ url('/') }}" class="brand">Training Institute</a>
+<nav class="flex flex-col gap-3 bg-slate-900 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-8">
+    <a href="{{ url('/') }}" class="text-lg font-bold tracking-tight">Training Institute</a>
 
-    <div>
+    <div class="flex flex-wrap items-center gap-2">
         @guest
             <a href="{{ route('register') }}"
         {{-- means if the current route is regoster then highlight it else do nothing --}}
-               class="{{ request()->routeIs('register') ? 'active' : '' }}">
+               class="rounded px-3 py-2 hover:bg-slate-700 {{ request()->routeIs('register') ? 'bg-slate-700' : '' }}">
                 Register
             </a>
             <a href="{{ route('login') }}"
-               class="{{ request()->routeIs('login') ? 'active' : '' }}">
+               class="rounded px-3 py-2 hover:bg-slate-700 {{ request()->routeIs('login') ? 'bg-slate-700' : '' }}">
                 Login
             </a>
         @endguest
 
         @auth
             <a href="{{ route('courses.index') }}"
-               class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
+               class="rounded px-3 py-2 hover:bg-slate-700 {{ request()->routeIs('courses.*') ? 'bg-slate-700' : '' }}">
                 Courses
             </a>
             <a href="{{ route('students.index') }}"
-               class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
+               class="rounded px-3 py-2 hover:bg-slate-700 {{ request()->routeIs('students.*') ? 'bg-slate-700' : '' }}">
                 Students
             </a>
-            <form action="{{ route('logout') }}" method="POST" class="inline-form">
+            <form action="{{ route('logout') }}" method="POST" class="inline-block">
                 @csrf
-                <button type="submit" class="nav-button">Log out</button>
+                <button type="submit" class="cursor-pointer rounded px-3 py-2 hover:bg-slate-700">Log out</button>
             </form>
         @endauth
     </div>
