@@ -69,9 +69,9 @@
                     <td class="border-b px-4 py-3">${escapeHtml(student.name)}</td>
                     <td class="border-b px-4 py-3">${escapeHtml(student.email)}</td>
                     <td class="border-b px-4 py-3">${escapeHtml(student.phone)}</td>
-                    <td class="border-b px-4 py-3">
-                        <a href="/students/${id}">View</a>
-                        <a href="/students/${id}/edit">Edit</a>
+                    <td class="whitespace-nowrap border-b px-4 py-3">
+                        <a class="font-medium text-blue-700 hover:underline" href="/students/${id}">View</a>
+                        <a class="font-medium text-blue-700 hover:underline" href="/students/${id}/edit">Edit</a>
                         <form action="/students/${id}" method="POST" class="inline-block" onsubmit="return confirm('Are you sure you want to delete this record?')">
                             <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}" autocomplete="off" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
                             <input type="hidden" name="_method" value="DELETE">
@@ -138,7 +138,7 @@
 
             studentTableBody.innerHTML = `
                 <tr class="hover:bg-slate-50">
-                    <td colspan="5" class="error">Could not load students. Please check your connection and try again.</td>
+                    <td colspan="5" class="px-4 py-3 text-red-600">Could not load students. Please check your connection and try again.</td>
                 </tr>
             `;
             updateStudentPagination(1, 1);

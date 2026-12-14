@@ -36,9 +36,9 @@
                     <td class="border-b px-4 py-3">{{ number_format($course->fee, 2) }}</td>
                     <td class="border-b px-4 py-3">{{ $course->difficulty }}</td>
                     <td class="border-b px-4 py-3">{{ $course->is_active ? 'Yes' : 'No' }}</td>
-                    <td class="border-b px-4 py-3">
-                        <a href="{{ route('courses.show', $course) }}">View</a>
-                        <a href="{{ route('courses.edit', $course) }}">Edit</a>
+                    <td class="whitespace-nowrap border-b px-4 py-3">
+                        <a class="font-medium text-blue-700 hover:underline" href="{{ route('courses.show', $course) }}">View</a>
+                        <a class="font-medium text-blue-700 hover:underline" href="{{ route('courses.edit', $course) }}">Edit</a>
                         <x-delete-form :action="route('courses.destroy', $course)" />
                     </td>
                 </tr>
@@ -129,8 +129,8 @@ function buildTableRow(course) {
             <td class="border-b px-4 py-3">${escapeHtml(course.difficulty)}</td>
             <td class="border-b px-4 py-3">${course.is_active ? 'Yes' : 'No'}</td>
             <td class="border-b px-4 py-3">
-                <a href="/courses/${id}">View</a>
-                <a href="/courses/${id}/edit">Edit</a>
+                <a class="font-medium text-blue-700 hover:underline" href="/courses/${id}">View</a>
+                <a class="font-medium text-blue-700 hover:underline" href="/courses/${id}/edit">Edit</a>
                 <form action="/courses/${id}" method="POST" class="inline-block" onsubmit="return confirm('Are you sure you want to delete this record?')">
                     <input type="hidden" name="_token" value="${escapeHtml(csrfToken)}" autocomplete="off" class="w-full rounded-md border border-slate-300 bg-white px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
                     <input type="hidden" name="_method" value="DELETE">

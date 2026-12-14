@@ -1,4 +1,4 @@
-<nav class="flex flex-col gap-3 bg-slate-900 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-8">
+<nav class="flex flex-col gap-3 bg-slate-900 text-white px-4 py-4 md:flex-row md:items-center md:justify-between md:px-8">
     <a href="{{ url('/') }}" class="text-lg font-bold tracking-tight">Training Institute</a>
 
     <div class="flex flex-wrap items-center gap-2">
