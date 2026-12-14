@@ -1,4 +1,4 @@
-<footer class="border-t border-slate-200 bg-white px-4 py-5 text-center text-sm text-slate-500">
+<footer class="bg-gray-100 px-4 py-4 text-center text-sm text-gray-600">
     <p>&copy; {{ date('Y') }} Training Institute Management System &middot;</p>
 </footer>
     
